@@ -54,6 +54,8 @@ $sdk = new Sixtytwopay('SIXTYTWOPAY_API_KEY', 'SANDBOX');
 
 ## 📘 Exemplos de Uso
 
+Os IDs abaixo são fictícios. Substitua-os pelos IDs retornados pela API no seu ambiente antes de executar os exemplos.
+
 ### **Clientes**
 
 #### Criar cliente (mínimo)
@@ -88,7 +90,7 @@ $customer = $sdk->customer()->create([
 #### Atualizar cliente
 
 ```php
-$updatedCustomer = $sdk->customer()->update('01987533-17dc-7120-a54b-de803aa04bc0', [
+$updatedCustomer = $sdk->customer()->update('00000000-0000-4000-8000-000000000001', [
 'email' => 'joao.novo@example.com',
 'phone' => '11999998888',
 'tags' => ['vip', 'premium'],
@@ -98,7 +100,7 @@ $updatedCustomer = $sdk->customer()->update('01987533-17dc-7120-a54b-de803aa04bc
 #### Buscar cliente por ID
 
 ```php
-$customer = $sdk->customer()->get('01987533-17dc-7120-a54b-de803aa04bc0');
+$customer = $sdk->customer()->get('00000000-0000-4000-8000-000000000001');
 ```
 
 #### Listar clientes
@@ -110,7 +112,7 @@ $customers = $sdk->customer()->list();
 #### Excluir cliente
 
 ```php
-$sdk->customer()->delete('01987533-17dc-7120-a54b-de803aa04bc0');
+$sdk->customer()->delete('00000000-0000-4000-8000-000000000001');
 ```
 
 ### **Cobranças**
@@ -119,7 +121,7 @@ $sdk->customer()->delete('01987533-17dc-7120-a54b-de803aa04bc0');
 
 ```php
 $invoice = $sdk->invoice()->create([
-'customer' => '01987533-17dc-7120-a54b-de803aa04bc0',
+'customer' => '00000000-0000-4000-8000-000000000001',
 'payment_method' => 'PIX',
 'amount' => 10000,
 'due_date' => '2025-08-15',
@@ -131,7 +133,7 @@ $invoice = $sdk->invoice()->create([
 
 ```php
 $invoice = $sdk->invoice()->create([
-'customer' => '01987533-17dc-7120-a54b-de803aa04bc0',
+'customer' => '00000000-0000-4000-8000-000000000001',
 'payment_method' => 'CREDIT_CARD',
 'amount' => 250000,
 'due_date' => '2025-08-20',
@@ -151,7 +153,7 @@ $invoice = $sdk->invoice()->create([
 #### Atualizar fatura (parcial)
 
 ```php
-$invoice = $sdk->invoice()->update('01987533-8e9e-7384-a2e3-96fb04d556f2', [
+$invoice = $sdk->invoice()->update('00000000-0000-4000-8000-000000000002', [
 'amount' => 12000,
 'due_date' => '2025-08-25',
 'description' => 'Serviço de Assinatura (ajustado)',
@@ -167,7 +169,7 @@ $invoice = $sdk->invoice()->update('01987533-8e9e-7384-a2e3-96fb04d556f2', [
 #### Buscar fatura por ID
 
 ```php
-$invoice = $sdk->invoice()->get('01987533-8e9e-7384-a2e3-96fb04d556f2');
+$invoice = $sdk->invoice()->get('00000000-0000-4000-8000-000000000002');
 ```
 
 #### Listar faturas
@@ -179,13 +181,13 @@ $faturas = $sdk->invoice()->list();
 #### Estornar/Refund
 
 ```php
-$sdk->invoice()->refund('01987533-8e9e-7384-a2e3-96fb04d556f2');
+$sdk->invoice()->refund('00000000-0000-4000-8000-000000000002');
 ```
 
 #### Excluir fatura
 
 ```php
-$sdk->invoice()->delete('01987533-8e9e-7384-a2e3-96fb04d556f2');
+$sdk->invoice()->delete('00000000-0000-4000-8000-000000000002');
 ```
 
 ### **Pagamentos**
@@ -193,13 +195,13 @@ $sdk->invoice()->delete('01987533-8e9e-7384-a2e3-96fb04d556f2');
 #### Buscar pagamento por ID de fatura
 
 ```php
-$payment = $sdk->payment()->get('01987533-8e9e-7384-a2e3-96fb04d556f2');
+$payment = $sdk->payment()->get('00000000-0000-4000-8000-000000000002');
 ```
 
 #### Atualizar regras de pagamento (juros/multa/desconto/descrição)
 
 ```php
-$payment = $sdk->payment()->update('01987533-8e9e-7384-a2e3-96fb04d556f2', [
+$payment = $sdk->payment()->update('00000000-0000-4000-8000-000000000002', [
 'interest_percenter' => 500,
 'fine_type' => 'PERCENTAGE',
 'fine_value' => 200,
@@ -213,7 +215,7 @@ $payment = $sdk->payment()->update('01987533-8e9e-7384-a2e3-96fb04d556f2', [
 #### Estornar pagamento (refund)
 
 ```php
-$sdk->payment()->refund('01987533-8e9e-7384-a2e3-96fb04d556f2', [
+$sdk->payment()->refund('00000000-0000-4000-8000-000000000002', [
 'reason' => 'CUSTOMER_REQUESTED',
 ]);
 ```
@@ -254,7 +256,7 @@ $input = InvoiceCreditCardInput::fromArray([
 'client_ip' => '203.0.113.10',
 ]);
 
-$response = $sdk->invoice()->payWithCreditCard('01987533-8e9e-7384-a2e3-96fb04d556f2', $input);
+$response = $sdk->invoice()->payWithCreditCard('00000000-0000-4000-8000-000000000002', $input);
 
 if ($response->failed()) {
     $fields = $response->raw()['errors'][0]['meta']['fields'] ?? [];

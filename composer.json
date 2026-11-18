@@ -29,13 +29,6 @@
       "Sixtytwopay\\Tests\\": "tests/"
     }
   },
-  "authors": [
-    {
-      "name": "peagah",
-      "email": "peagahvieira2003@gmail.com",
-      "role": "Developer"
-    }
-  ],
   "require": {
     "php": "^8.0",
     "guzzlehttp/guzzle": "^7.9"
