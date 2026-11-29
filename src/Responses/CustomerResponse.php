@@ -5,6 +5,8 @@ namespace Sixtytwopay\Responses;
 
 final class CustomerResponse
 {
+    private ?PoleResponse $pole = null;
+
     /**
      * @param string $id
      * @param string $type
@@ -21,6 +23,7 @@ final class CustomerResponse
      * @param string|null $state
      * @param string|null $city
      * @param array|null $tags
+     * @param PoleResponse|null $pole
      */
     private function __construct(
         private string  $id,
@@ -38,8 +41,10 @@ final class CustomerResponse
         private ?string $state,
         private ?string $city,
         private ?array  $tags,
+        ?PoleResponse $pole = null,
     )
     {
+        $this->pole = $pole;
     }
 
     /**
@@ -163,6 +168,14 @@ final class CustomerResponse
     }
 
     /**
+     * @return PoleResponse|null
+     */
+    public function pole(): ?PoleResponse
+    {
+        return $this->pole;
+    }
+
+    /**
      * @param array $response
      * @return self
      */
@@ -190,7 +203,8 @@ final class CustomerResponse
             province: $address['province'] ?? null,
             state: $address['state'] ?? null,
             city: $address['city'] ?? null,
-            tags: isset($data['tags']) && is_array($data['tags']) ? array_values($data['tags']) : null
+            tags: isset($data['tags']) && is_array($data['tags']) ? array_values($data['tags']) : null,
+            pole: isset($data['pole']) && is_array($data['pole']) ? PoleResponse::fromArray($data['pole']) : null
         );
     }
 }

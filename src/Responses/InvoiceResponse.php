@@ -5,6 +5,8 @@ namespace Sixtytwopay\Responses;
 
 final class InvoiceResponse
 {
+    private ?PoleResponse $pole = null;
+
     /**
      * @param string $id
      * @param string $status
@@ -27,6 +29,7 @@ final class InvoiceResponse
      * @param string|null $courseExternalId
      * @param string|null $externalReference
      * @param array|null $attribution
+     * @param PoleResponse|null $pole
      */
     private function __construct(
         private string  $id,
@@ -50,8 +53,10 @@ final class InvoiceResponse
         private ?string $courseExternalId,
         private ?string $externalReference,
         private ?array  $attribution = null,
+        ?PoleResponse $pole = null,
     )
     {
+        $this->pole = $pole;
     }
 
     /**
@@ -223,6 +228,14 @@ final class InvoiceResponse
     }
 
     /**
+     * @return PoleResponse|null
+     */
+    public function pole(): ?PoleResponse
+    {
+        return $this->pole;
+    }
+
+    /**
      * @param array $response
      * @return self
      */
@@ -269,6 +282,7 @@ final class InvoiceResponse
             courseExternalId: $data['course_external_id'] ?? null,
             externalReference: $data['external_reference'] ?? null,
             attribution: isset($data['attribution']) && is_array($data['attribution']) ? $data['attribution'] : null,
+            pole: isset($data['pole']) && is_array($data['pole']) ? PoleResponse::fromArray($data['pole']) : null,
         );
     }
 }

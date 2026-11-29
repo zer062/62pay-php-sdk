@@ -6,6 +6,8 @@ namespace Sixtytwopay\Inputs\Invoice;
 
 final class InvoiceUpdateInput
 {
+    private const NULLABLE_FIELDS = ['pole'];
+
     /**
      * @param array $fields
      */
@@ -23,7 +25,7 @@ final class InvoiceUpdateInput
             'payment_method', 'amount', 'due_date', 'description',
             'installments', 'immutable', 'tags',
             'category', 'course_name', 'course_external_id',
-            'external_reference',
+            'external_reference', 'pole',
         ];
 
         $payload = array_intersect_key($d, array_flip($allowed));
@@ -36,6 +38,10 @@ final class InvoiceUpdateInput
      */
     public function toPayload(): array
     {
-        return array_filter($this->fields, static fn($v) => $v !== null);
+        return array_filter(
+            $this->fields,
+            static fn($v, $k) => $v !== null || in_array($k, self::NULLABLE_FIELDS, true),
+            ARRAY_FILTER_USE_BOTH
+        );
     }
 }
