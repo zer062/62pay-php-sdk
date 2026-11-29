@@ -5,6 +5,8 @@ namespace Sixtytwopay\Inputs\Customer;
 
 final class CustomerUpdateInput
 {
+    private const NULLABLE_FIELDS = ['pole'];
+
     /**
      * @param array $fields
      */
@@ -21,7 +23,7 @@ final class CustomerUpdateInput
         $allowed = [
             'type', 'name', 'legal_name', 'email', 'phone', 'document_number',
             'address', 'complement', 'address_number', 'postal_code',
-            'province', 'state', 'city', 'tags',
+            'province', 'state', 'city', 'tags', 'pole',
         ];
 
         $payload = array_intersect_key($data, array_flip($allowed));
@@ -34,6 +36,10 @@ final class CustomerUpdateInput
      */
     public function toPayload(): array
     {
-        return array_filter($this->fields, static fn($v) => $v !== null);
+        return array_filter(
+            $this->fields,
+            static fn($v, $k) => $v !== null || in_array($k, self::NULLABLE_FIELDS, true),
+            ARRAY_FILTER_USE_BOTH
+        );
     }
 }

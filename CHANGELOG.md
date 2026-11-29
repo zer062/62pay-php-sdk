@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Added
+
+- `pole` on customers and invoices (PAY-522). Requests: `CustomerCreateInput::make()`, `CustomerUpdateInput::fromArray()`,
+  `InvoiceCreateInput` (new trailing constructor argument `pole` and the `pole` key in `fromArray()`) and
+  `InvoiceUpdateInput::fromArray()` accept the exact name of a pole of the account. An unknown name is ignored by the API.
+  Invoice creation without `pole` inherits the customer's pole.
+- Update inputs send `pole` only when the key is given: omitted keeps the current pole, `null` or `''` unlinks, a name
+  relinks. `pole` is the only field whose `null` is sent; other `null` fields are still dropped.
+- `PoleResponse` (`id()`, `name()`) and `CustomerResponse::pole()` / `InvoiceResponse::pole()`, returning `null` when the
+  API sends `pole: null` or no `pole` key (older API versions). The property has a default value, so objects serialized
+  with 0.0.25 or earlier still unserialize and return `null` from `pole()`.
+
+## 0.0.25
+
 ### Breaking
 
 - `InvoiceCreditCardInput` requires `client_ip`: the constructor argument `clientIp`, placed before

@@ -23,6 +23,7 @@ final class InvoiceCreateInput
      * @param array|null $tags
      * @param array|null $attribution
      * @param string|null $enrollmentIntentId
+     * @param string|null $pole
      */
     public function __construct(
         private string  $customer,
@@ -45,7 +46,8 @@ final class InvoiceCreateInput
         private ?string $courseExternalId = null,
         private ?string $externalReference = null,
         private ?array  $attribution = null,
-        private ?string $enrollmentIntentId = null
+        private ?string $enrollmentIntentId = null,
+        private ?string $pole = null
     )
     {
     }
@@ -78,6 +80,7 @@ final class InvoiceCreateInput
             externalReference: $data['external_reference'] ?? null,
             attribution: isset($data['attribution']) && is_array($data['attribution']) ? $data['attribution'] : null,
             enrollmentIntentId: $data['enrollment_intent_id'] ?? null,
+            pole: $data['pole'] ?? null,
         );
     }
 
@@ -108,6 +111,7 @@ final class InvoiceCreateInput
             'external_reference' => $this->externalReference,
             'attribution' => $this->attribution,
             'enrollment_intent_id' => $this->enrollmentIntentId,
+            'pole' => $this->pole,
         ];
         return array_filter($payload, static fn($v) => $v !== null);
     }

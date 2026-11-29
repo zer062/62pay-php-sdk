@@ -84,6 +84,7 @@ $customer = $sdk->customer()->create([
 'city' => 'São Paulo',
 'state' => 'SP',
 'tags' => ['vip', 'beta-tester'],
+'pole' => 'Polo Centro',
 ]);
 ```
 
@@ -96,6 +97,24 @@ $updatedCustomer = $sdk->customer()->update('00000000-0000-4000-8000-00000000000
 'tags' => ['vip', 'premium'],
 ]);
 ```
+
+#### Polo do cliente
+
+`pole` recebe o nome exato de um polo da sua conta (máximo 255 caracteres). Nome inexistente é ignorado pela API
+(sem erro 422) e nenhum polo é criado.
+
+```php
+$sdk->customer()->update('00000000-0000-4000-8000-000000000001', ['pole' => 'Polo Norte']); // vincula
+$sdk->customer()->update('00000000-0000-4000-8000-000000000001', ['pole' => null]);         // desvincula ('' também)
+$sdk->customer()->update('00000000-0000-4000-8000-000000000001', ['email' => 'x@example.com']); // sem 'pole': mantém o polo atual
+
+$customer = $sdk->customer()->get('00000000-0000-4000-8000-000000000001');
+$customer->pole()?->id();   // UUID do polo ou null
+$customer->pole()?->name(); // 'Polo Norte' ou null
+```
+
+> ℹ️ Na atualização, `pole` é o único campo em que `null` é enviado à API (para desvincular). Nos demais campos,
+> `null` continua sendo descartado.
 
 #### Buscar cliente por ID
 
@@ -147,8 +166,13 @@ $invoice = $sdk->invoice()->create([
 'discount_value' => 1000,
 'discount_deadline'=> '2025-08-10',
 'tags' => ['campanha-ano', 'premium'],
+'pole' => 'Polo Centro',
 ]);
 ```
+
+> ℹ️ Sem `pole` (ou com nome não encontrado), a fatura herda o polo atual do cliente. `$invoice->pole()` retorna um
+> `PoleResponse` (`id()`, `name()`) ou `null`. Na atualização da fatura, `pole` segue a mesma regra do cliente:
+> omitir mantém, `null` ou `''` desvincula, um nome existente altera.
 
 #### Atualizar fatura (parcial)
 

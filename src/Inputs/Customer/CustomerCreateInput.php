@@ -20,6 +20,7 @@ final class CustomerCreateInput
      * @param string|null $state
      * @param string|null $city
      * @param array|null $tags
+     * @param string|null $pole
      */
     private function __construct(
         private ?string $type,
@@ -35,7 +36,8 @@ final class CustomerCreateInput
         private ?string $province,
         private ?string $state,
         private ?string $city,
-        private ?array  $tags
+        private ?array  $tags,
+        private ?string $pole = null
     )
     {
     }
@@ -60,7 +62,8 @@ final class CustomerCreateInput
             $data['province'] ?? null,
             $data['state'] ?? null,
             $data['city'] ?? null,
-            isset($data['tags']) && is_array($data['tags']) ? array_values($data['tags']) : null
+            isset($data['tags']) && is_array($data['tags']) ? array_values($data['tags']) : null,
+            $data['pole'] ?? null
         );
     }
 
@@ -84,6 +87,7 @@ final class CustomerCreateInput
             'state' => $this->state,
             'city' => $this->city,
             'tags' => $this->tags,
+            'pole' => $this->pole,
         ];
 
         return array_filter($payload, static fn($v) => $v !== null);
